@@ -1,17 +1,17 @@
 {
   "family": "dreambox-one-two",
-  "version": "1.0.29",
+  "version": "1.0.30",
   "channel": "ipk",
   "format": "ipk",
-  "sha256": "848e99c1cbcde68bee81e047ed988e3fafa63c18f7703a27891cde20ab9fc00d",
-  "size": 11590430,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.29/Ultra_Audio_Dreambox_One_Two.ipk",
+  "sha256": "286ada144ffd84d8ca5af23d98536f08a25c1d1199f09ef6fbf84e4bfa110ead",
+  "size": 13390330,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.30/Ultra_Audio_Dreambox_One_Two.ipk",
   "notes": [
-    "Release 1.0.29 fixes the package control paragraph that caused dpkg to reject 1.0.28 before installation.",
-    "All four packages are now checked using the native dpkg-deb parser. Both DEB packages also pass isolated dpkg dry-run unpack checks. UI, audio and timeshift are unchanged. Dreambox One/Two update channels remain isolated."
+    "Refreshed icons.",
+    "Added an option to show or hide the programme guide."
   ],
   "notes_ar": [
-    "تصحيح 1.0.29 يصلح تنسيق بيانات الحزمة الذي تسبب في رفض تثبيت الإصدار 1.0.28 برسالة several package info entries found.",
-    "فحص الحزم الأربع بمحلل dpkg-deb الأصلي، ومحاكاة فك الحزمتين DEB باستخدام dpkg دون تثبيت. الواجهة والصوت والتايم شيفت كما هي، وتحديثات Dreambox One وTwo تظل منفصلة عن النسخ العادية."
+    "تجديد الأيقونات.",
+    "إضافة خيار لإظهار أو إخفاء دليل البرامج."
   ]
 }
