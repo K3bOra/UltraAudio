@@ -1,17 +1,17 @@
 {
   "family": "standard",
-  "version": "1.0.30-dreamos",
+  "version": "1.0.31-dreamos",
   "channel": "dreamos",
   "format": "deb",
-  "sha256": "903695219696d815f7ad198bead5df0927af7d5831252d306fd73b6abefe4b27",
-  "size": 12655416,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.30/Ultra_Audio_Final_DreamOS.deb",
+  "sha256": "2d511376cc00e0fb57d365efe8bc3e014eaaf134ec175226a18766308d27af82",
+  "size": 12624500,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.31/Ultra_Audio_Final_DreamOS.deb",
   "notes": [
-    "Refreshed icons.",
-    "Added an option to show or hide the programme guide."
+    "Open: RAM timeshift up to 30 seconds on supported images, with improved audio and picture delay controls.",
+    "Standard DreamOS: Restores picture delay after the stream returns and improves audio stability."
   ],
   "notes_ar": [
-    "تجديد الأيقونات.",
-    "إضافة خيار لإظهار أو إخفاء دليل البرامج."
+    "Open: تايم شيفت RAM حتى 30 ثانية على الصور الداعمة، وتحسين تأخير الصوت والصورة.",
+    "DreamOS العادي: استرجاع تأخير الصورة بعد رجوع البث، وتحسين ثبات الصوت."
   ]
 }
