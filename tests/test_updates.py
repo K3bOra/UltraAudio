@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from threading import RLock
+from types import ModuleType
 import unittest
 from unittest.mock import patch, Mock, mock_open
 
@@ -17,8 +19,9 @@ BASE = Path(__file__).resolve().parents[1]
 PLUGIN = 'data/usr/lib/enigma2/python/Plugins/Extensions/UltraAudio'
 
 
-def load(channel):
-    spec = importlib.util.spec_from_file_location('test_updater_' + channel,
+def load(channel, package=None):
+    name = package + '.updater' if package else 'test_updater_' + channel
+    spec = importlib.util.spec_from_file_location(name,
         BASE / ('deb-source' if channel == 'dreamos' else 'ipk-source') / PLUGIN / 'updater.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -135,12 +138,52 @@ class TLSTests(unittest.TestCase):
 
 
 class InstallTests(unittest.TestCase):
+    def load_receiver(self, channel):
+        package = ModuleType('test_receiver_' + channel)
+        module = load(channel, package.__name__)
+        package.__path__ = [str(Path(module.__file__).parent)]
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        package.store = ModuleType(package.__name__ + '.store')
+        package.store.DATA_DIR = str(Path(temp.name) / 'settings')
+        package.store._lock = RLock()
+        package.diskbackup = ModuleType(package.__name__ + '.diskbackup')
+        package.diskbackup.volumes = lambda: []
+        modules = patch.dict(sys.modules, {package.__name__: package})
+        modules.start()
+        self.addCleanup(modules.stop)
+        return module
+
+    def recovery_downloads(self, module, meta, installed, target):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            control = root / 'package' / 'DEBIAN' / 'control'
+            control.parent.mkdir(parents=True)
+            control.write_text(module._ipk_control(target).replace(
+                'Version: ' + meta['version'], 'Version: ' + installed), encoding='utf-8')
+            archive = root / ('previous.' + meta['format'])
+            subprocess.run(['dpkg-deb', '--root-owner-group', '-Zgzip', '--build',
+                            str(root / 'package'), str(archive)],
+                           check=True, stdout=subprocess.DEVNULL)
+            previous_package = archive.read_bytes()
+        prefix = 'https://github.com/%s/releases/download/v%s/' % (
+            module.DEFAULT_REPO, installed.split('-')[0])
+        previous = dict(meta, version=installed, url=prefix + module._package_name(),
+                        size=len(previous_package), sha256=hashlib.sha256(previous_package).hexdigest())
+        responses = {
+            meta['url']: target,
+            prefix + module._manifest_name(): json.dumps(previous).encode('utf-8'),
+            previous['url']: previous_package,
+        }
+        return lambda url, *args: responses[url]
+
     def test_updater_dispatches_correct_manager(self):
         for channel, current in [('ipk', '1.0.12'), ('dreamos', '1.0.12-dreamos')]:
-            m = load(channel)
+            m = self.load_receiver(channel)
             meta = metadata(channel); meta['repo'] = m.DEFAULT_REPO
             calls = []
-            with patch.object(m, '_current_version', return_value=current), patch.object(m, '_read_https', return_value=payload(channel)), \
+            downloads = self.recovery_downloads(m, meta, current, payload(channel))
+            with patch.object(m, '_current_version', return_value=current), patch.object(m, '_read_https', side_effect=downloads), \
                  patch.object(m, '_run_logged', side_effect=lambda args, *a, **k: calls.append(args)), patch.object(m, '_ONLINE_LOG', tempfile.mktemp()):
                 self.assertEqual(m.install_verified(meta), meta['version'])
             self.assertEqual(calls[0][:3] if channel == 'dreamos' else calls[0][:2], ['dpkg', '--refuse-downgrade', '-i'] if channel == 'dreamos' else ['opkg', 'install'])
@@ -148,23 +191,26 @@ class InstallTests(unittest.TestCase):
             self.assertFalse(Path(calls[0][-1]).exists())
             self.assertNotIn('--force-downgrade', calls[0])
             self.assertNotIn('--force-overwrite', calls[0])
+            root = Path(sys.modules[m.__package__].store.DATA_DIR).parent
+            checkpoint = json.loads((root / '.ultraaudio-update-recovery' / 'checkpoint.json').read_text())
+            self.assertEqual(checkpoint['version'], current)
 
     def test_refuses_download_for_wrong_platform(self):
-        m = load('dreamos'); meta = metadata('ipk'); meta['repo'] = m.DEFAULT_REPO
+        m = self.load_receiver('dreamos'); meta = metadata('ipk'); meta['repo'] = m.DEFAULT_REPO
         with patch.object(m, '_read_https') as read, patch.object(m, '_run_logged') as run:
             with self.assertRaises(ValueError): m.install_verified(meta)
             read.assert_not_called(); run.assert_not_called()
 
     def test_corruption_never_reaches_package_manager(self):
         for channel in ('ipk', 'dreamos'):
-            m = load(channel); meta = metadata(channel); meta['repo'] = m.DEFAULT_REPO
+            m = self.load_receiver(channel); meta = metadata(channel); meta['repo'] = m.DEFAULT_REPO
             for data in (payload(channel)[:-1], b'X' + payload(channel)[1:]):
                 with patch.object(m, '_read_https', return_value=data), patch.object(m, '_run_logged') as run:
                     with self.assertRaises(ValueError): m.install_verified(meta)
                     run.assert_not_called()
 
     def test_metadata_mismatch_and_downgrade_refused(self):
-        m = load('ipk'); meta = metadata('ipk'); meta['repo'] = m.DEFAULT_REPO
+        m = self.load_receiver('ipk'); meta = metadata('ipk'); meta['repo'] = m.DEFAULT_REPO
         for control in ['Package: other\nVersion: 1.0.13\nArchitecture: all\n', 'Package: ' + m.PACKAGE_NAME + '\nVersion: 1.0.12\nArchitecture: all\n',
                         'Package: ' + m.PACKAGE_NAME + '\nVersion: 1.0.13\nArchitecture: arm\n']:
             with patch.object(m, '_read_https', return_value=payload('ipk')), patch.object(m, '_ipk_control', return_value=control), patch.object(m, '_run_logged') as run:
@@ -175,11 +221,13 @@ class InstallTests(unittest.TestCase):
             run.assert_not_called()
 
     def test_package_manager_failure_cleans_temp_and_releases_lock(self):
-        m = load('dreamos'); meta = metadata('dreamos'); meta['repo'] = m.DEFAULT_REPO
+        m = self.load_receiver('dreamos'); meta = metadata('dreamos'); meta['repo'] = m.DEFAULT_REPO
+        current = '1.0.12-dreamos'
+        downloads = self.recovery_downloads(m, meta, current, payload('dreamos'))
         paths = []
         def fail(args, *a, **kw):
             paths.append(args[-1]); raise RuntimeError('simulated package manager failure')
-        with patch.object(m, '_read_https', return_value=payload('dreamos')), patch.object(m, '_current_version', return_value='1.0.12-dreamos'), patch.object(m, '_run_logged', side_effect=fail), patch.object(m, '_ONLINE_LOG', tempfile.mktemp()):
+        with patch.object(m, '_read_https', side_effect=downloads), patch.object(m, '_current_version', return_value=current), patch.object(m, '_run_logged', side_effect=fail), patch.object(m, '_ONLINE_LOG', tempfile.mktemp()):
             with self.assertRaises(RuntimeError): m.install_verified(meta)
         self.assertFalse(Path(paths[0]).exists())
         self.assertTrue(m._INSTALL_LOCK.acquire(False)); m._INSTALL_LOCK.release()
