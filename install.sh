@@ -529,25 +529,7 @@ def _run_logged(args, env, timeout, progress, finishing=False):
             _emit(progress, 85, 'Plugin installed successfully.')
 
 
-def install_verified(meta, progress=None):
-    if not _INSTALL_LOCK.acquire(False):
-        raise RuntimeError('Another UltraAudio update is already running')
-    try:
-        return _install_verified(meta, progress)
-    finally:
-        _INSTALL_LOCK.release()
-
-
-def _install_verified(meta, progress):
-    meta = _verify_meta(normalize_repo(meta['repo']), meta)
-    _emit(progress, 1, 'Downloading update...')
-
-    def downloaded(size):
-        percent = max(1, min(100, int(100 * size / meta['size']))) if meta.get('size') else 1
-        _emit(progress, percent, 'Downloading update...')
-    payload = _read_https(meta['url'], _MAX_PACKAGE, downloaded)
-    _emit(progress, 100, 'Download complete.')
-    _emit(progress, 75, 'Verifying package...')
+def _verify_payload(meta, payload):
     if meta.get('size') and len(payload) != meta['size']:
         raise ValueError('Package size mismatch')
     if hashlib.sha256(payload).hexdigest() != meta['sha256']:
@@ -563,15 +545,82 @@ def _install_verified(meta, progress):
     architecture = re.search(r'^Architecture:\s*(\S+)', control, re.M)
     if not architecture or architecture.group(1) != 'all':
         raise ValueError('Wrong package architecture')
+
+
+def _previous_metadata(repo, installed):
+    # A local preview retains the previous official release as its recoverable base.
+    match = _fullmatch(r'(\d+\.\d+\.\d+)(?:\+uapreview\d+)?(?:-dreamos)?', installed)
+    if not match:
+        raise ValueError('Cannot identify a verified previous UltraAudio release')
+    version = match.group(1)
+    expected = version + ('-dreamos' if _channel() == 'dreamos' else '')
+    repositories = [repo] if repo == DEFAULT_REPO else [DEFAULT_REPO, repo]
+    for previous_repo in repositories:
+        prefix = 'https://github.com/%s/releases/download/v%s/' % (previous_repo, version)
+        try:
+            data = _read_https(prefix + _manifest_name(), _MAX_MANIFEST)
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            continue
+        meta = _verify_meta(previous_repo, json.loads(data.decode('utf-8')))
+        if meta['version'] != expected or meta['url'] != prefix + _package_name():
+            raise ValueError('Previous package does not match the installed UltraAudio release')
+        return meta
+    raise ValueError('Cannot find the verified previous release. No packages were replaced.')
+
+
+def _save_previous(recovery, root, repo, installed, progress):
+    from . import diskbackup, store
+    _emit(progress, 76, 'Saving a recovery point...')
+    previous = _previous_metadata(repo, installed)
+    payload = _read_https(previous['url'], _MAX_PACKAGE, lambda size: None)
+    _verify_payload(previous, payload)
+    recovery.save(root, store.DATA_DIR, previous, payload, diskbackup.volumes(), store._lock)
+
+
+def install_verified(meta, progress=None):
+    if not _INSTALL_LOCK.acquire(False):
+        raise RuntimeError('Another UltraAudio update is already running')
+    try:
+        return _install_verified(meta, progress)
+    finally:
+        _INSTALL_LOCK.release()
+
+
+def _install_verified(meta, progress):
+    from . import store, update_recovery as recovery
+    meta = _verify_meta(normalize_repo(meta['repo']), meta)
+    root = recovery.root_for(store.DATA_DIR)
+    with recovery.recovery_lock(root):
+        return _install_with_recovery(meta, progress, recovery, root)
+
+
+def _install_with_recovery(meta, progress, recovery, root):
     installed = _current_version()
     if not _is_update(installed, meta['version']):
         raise ValueError('Update is not newer than the installed version')
+    recovery.require_space('/tmp', meta['size'] + recovery.RESERVE)
+    _emit(progress, 1, 'Downloading update...')
+
+    def downloaded(size):
+        percent = max(1, min(70, int(70 * size / meta['size']))) if meta.get('size') else 1
+        _emit(progress, percent, 'Downloading update...')
+    payload = _read_https(meta['url'], _MAX_PACKAGE, downloaded)
+    _emit(progress, 70, 'Download complete.')
+    _emit(progress, 75, 'Verifying package...')
+    _verify_payload(meta, payload)
     use_dpkg = _channel() == 'dreamos'
     suffix = '.deb' if use_dpkg else '.ipk'
     fd, path = tempfile.mkstemp(prefix='ultraaudio_verified_', suffix=suffix, dir='/tmp')
     try:
         with os.fdopen(fd, 'wb') as f:
             f.write(payload)
+        del payload
+        _save_previous(recovery, root, meta['repo'], installed, progress)
+        # Allow room for package-manager bookkeeping and replacing installed files.
+        recovery.require_space(os.path.dirname(os.path.abspath(__file__)),
+                               max(recovery.RESERVE, meta['size'] // 2))
         if use_dpkg:
             args = ['dpkg', '--refuse-downgrade', '-i', path]
         else:
@@ -583,12 +632,15 @@ def _install_verified(meta, progress):
         with open(_ONLINE_LOG, 'wb'):
             pass
         _emit(progress, 80, 'Installing package...')
-        _run_logged(args, env, 600, progress)
-        stat = os.stat(path)
-        signature = '%d:%d:%d:%d' % (stat.st_dev, stat.st_ino, stat.st_size, int(stat.st_mtime))
-        finish = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finish_install.sh')
-        _emit(progress, 90, 'Checking required components...')
-        _run_logged(['/bin/sh', finish, path, signature], env, 1260, progress, finishing=True)
+        try:
+            _run_logged(args, env, 600, progress)
+            stat = os.stat(path)
+            signature = '%d:%d:%d:%d' % (stat.st_dev, stat.st_ino, stat.st_size, int(stat.st_mtime))
+            finish = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'finish_install.sh')
+            _emit(progress, 90, 'Checking required components...')
+            _run_logged(['/bin/sh', finish, path, signature], env, 1260, progress, finishing=True)
+        except (OSError, RuntimeError) as error:
+            raise RuntimeError('%s\nRecovery saved: %s' % (error, os.path.join(root, 'recover.sh')))
         _emit(progress, 100, 'Update complete. Restarting the interface...')
         return meta['version']
     finally:
