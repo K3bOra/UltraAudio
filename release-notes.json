@@ -1,22 +1,22 @@
 {
   "ipk": {
-    "notes": [
-      "Release 1.0.29 fixes the package control paragraph that caused dpkg to reject 1.0.28 before installation.",
-      "All four packages are now checked using the native dpkg-deb parser. Both DEB packages also pass isolated dpkg dry-run unpack checks. UI, audio and timeshift are unchanged. Dreambox One/Two update channels remain isolated."
-    ],
     "notes_ar": [
-      "تصحيح 1.0.29 يصلح تنسيق بيانات الحزمة الذي تسبب في رفض تثبيت الإصدار 1.0.28 برسالة several package info entries found.",
-      "فحص الحزم الأربع بمحلل dpkg-deb الأصلي، ومحاكاة فك الحزمتين DEB باستخدام dpkg دون تثبيت. الواجهة والصوت والتايم شيفت كما هي، وتحديثات Dreambox One وTwo تظل منفصلة عن النسخ العادية."
+      "Open: تايم شيفت RAM حتى 30 ثانية على الصور الداعمة، وتحسين تأخير الصوت والصورة.",
+      "DreamOS العادي: استرجاع تأخير الصورة بعد رجوع البث، وتحسين ثبات الصوت."
+    ],
+    "notes": [
+      "Open: RAM timeshift up to 30 seconds on supported images, with improved audio and picture delay controls.",
+      "Standard DreamOS: Restores picture delay after the stream returns and improves audio stability."
     ]
   },
   "dreamos": {
-    "notes": [
-      "Release 1.0.29 fixes the package control paragraph that caused dpkg to reject 1.0.28 before installation.",
-      "All four packages are now checked using the native dpkg-deb parser. Both DEB packages also pass isolated dpkg dry-run unpack checks. UI, audio and timeshift are unchanged. Dreambox One/Two update channels remain isolated."
-    ],
     "notes_ar": [
-      "تصحيح 1.0.29 يصلح تنسيق بيانات الحزمة الذي تسبب في رفض تثبيت الإصدار 1.0.28 برسالة several package info entries found.",
-      "فحص الحزم الأربع بمحلل dpkg-deb الأصلي، ومحاكاة فك الحزمتين DEB باستخدام dpkg دون تثبيت. الواجهة والصوت والتايم شيفت كما هي، وتحديثات Dreambox One وTwo تظل منفصلة عن النسخ العادية."
+      "Open: تايم شيفت RAM حتى 30 ثانية على الصور الداعمة، وتحسين تأخير الصوت والصورة.",
+      "DreamOS العادي: استرجاع تأخير الصورة بعد رجوع البث، وتحسين ثبات الصوت."
+    ],
+    "notes": [
+      "Open: RAM timeshift up to 30 seconds on supported images, with improved audio and picture delay controls.",
+      "Standard DreamOS: Restores picture delay after the stream returns and improves audio stability."
     ]
   }
 }
