@@ -1,17 +1,15 @@
 {
   "family": "standard",
-  "version": "1.0.31",
+  "version": "1.0.32",
   "channel": "ipk",
   "format": "ipk",
-  "sha256": "afbcb012c4432d875ef7c097506b945cf3ac4d7669d5025252bcc77592cde1fa",
-  "size": 12631354,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.31/Ultra_Audio_Final_V1.ipk",
+  "sha256": "0079785ea22408329c5e45d201d5724a859da066b13b352fe220882cc8f6475a",
+  "size": 12627808,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.32/Ultra_Audio_Final_V1.ipk",
   "notes": [
-    "Open: RAM timeshift up to 30 seconds on supported images, with improved audio and picture delay controls.",
-    "Standard DreamOS: Restores picture delay after the stream returns and improves audio stability."
+    "Updated FoX FM links"
   ],
   "notes_ar": [
-    "Open: تايم شيفت RAM حتى 30 ثانية على الصور الداعمة، وتحسين تأخير الصوت والصورة.",
-    "DreamOS العادي: استرجاع تأخير الصورة بعد رجوع البث، وتحسين ثبات الصوت."
+    "تجديد روابط فوكس اف ام"
   ]
 }
