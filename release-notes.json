@@ -1,18 +1,30 @@
 {
   "ipk": {
     "notes_ar": [
-      "تجديد روابط فوكس اف ام"
+      "تحسينات كبيرة في تصميم واجهة Ultra Audio.",
+      "إعادة هيكلة صفحة الويب الخاصة بالبلجن.",
+      "تحسينات في التايم شيفت (Timeshift).",
+      "تحسينات في تأخير الصوت (Audio Delay)."
     ],
     "notes": [
-      "Updated FoX FM links"
+      "Major improvements to the Ultra Audio interface design.",
+      "Restructured the plugin’s web interface.",
+      "Improvements to Timeshift.",
+      "Improvements to Audio Delay."
     ]
   },
   "dreamos": {
     "notes_ar": [
-      "تجديد روابط فوكس اف ام"
+      "تحسينات كبيرة في تصميم واجهة Ultra Audio.",
+      "إعادة هيكلة صفحة الويب الخاصة بالبلجن.",
+      "تحسينات في التايم شيفت (Timeshift).",
+      "تحسينات في تأخير الصوت (Audio Delay)."
     ],
     "notes": [
-      "Updated FoX FM links"
+      "Major improvements to the Ultra Audio interface design.",
+      "Restructured the plugin’s web interface.",
+      "Improvements to Timeshift.",
+      "Improvements to Audio Delay."
     ]
   }
 }
