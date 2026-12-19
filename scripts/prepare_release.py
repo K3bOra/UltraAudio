@@ -58,6 +58,8 @@ def inspect_package(path):
         raise ValueError('Package size outside limits')
     parts = members(payload)
     with tarfile.open(fileobj=io.BytesIO(parts[next(x for x in parts if x.startswith('control.tar.'))]), mode='r:*') as archive:
+        if any(item.pax_headers for item in archive):
+            raise ValueError('PAX headers in control archive; build it with GNU tar for dpkg compatibility')
         control = archive.extractfile('./control').read().decode('utf-8')
     validate_control(control)
     # Use the native package parser, not only our own regular expressions.
@@ -89,6 +91,8 @@ def inspect_package(path):
     present = set()
     with tarfile.open(fileobj=io.BytesIO(parts[next(x for x in parts if x.startswith('data.tar.'))]), mode='r:*') as archive:
         for item in archive:
+            if item.pax_headers:
+                raise ValueError('PAX headers in data archive; build it with GNU tar for dpkg compatibility')
             if item.name.startswith('/') or '..' in Path(item.name).parts or item.issym() or item.islnk():
                 raise ValueError('Unsafe package path')
             if item.isfile():

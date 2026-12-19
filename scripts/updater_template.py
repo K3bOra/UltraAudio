@@ -5,11 +5,13 @@ Supports both DEB (DreamOS / dpkg) and IPK (opkg) receivers on Python 2.7 and Py
 """
 from __future__ import print_function, division
 
+import errno
 import hashlib
 import io
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import tarfile
@@ -18,13 +20,15 @@ import threading
 import time
 
 try:
+    from http.client import HTTPException, IncompleteRead
     from urllib.request import Request, HTTPRedirectHandler, build_opener
-    from urllib.error import HTTPError
+    from urllib.error import HTTPError, URLError
     from urllib.parse import urlsplit
     _string_types = (str,)
     _int_types = (int,)
 except ImportError:
-    from urllib2 import Request, HTTPRedirectHandler, build_opener, HTTPError
+    from httplib import HTTPException, IncompleteRead
+    from urllib2 import Request, HTTPRedirectHandler, build_opener, HTTPError, URLError
     from urlparse import urlsplit
     _string_types = (str, unicode)
     _int_types = (int, long)
@@ -233,6 +237,7 @@ _REPO = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9_.-]{1,100}$')
 _SHA = re.compile(r'^[0-9a-fA-F]{64}$')
 _MAX_MANIFEST = 64 * 1024
 _MAX_PACKAGE = 32 * 1024 * 1024
+_PACKAGE_DOWNLOAD_TIMEOUT = 600
 DEFAULT_REPO = 'K3bOra/UltraAudio'
 _INSTALL_LOCK = threading.Lock()
 _ONLINE_LOG = '/tmp/ultraaudio-online-update.log'
@@ -274,7 +279,41 @@ def normalize_repo(value):
     return str(value)
 
 
+class PackageDownloadTimeout(RuntimeError):
+    pass
+
+
+def _retryable_download_error(error):
+    if isinstance(error, HTTPError):
+        return error.code in (408, 429, 500, 502, 503, 504)
+    reason = error.reason if isinstance(error, URLError) else error
+    if isinstance(reason, ssl.SSLError):
+        return False
+    return (isinstance(reason, (socket.timeout, IncompleteRead, PackageDownloadTimeout)) or
+            getattr(reason, 'errno', None) in (errno.ECONNRESET, errno.ECONNABORTED, errno.ETIMEDOUT))
+
+
 def _read_https(url, limit, progress=None):
+    try:
+        return _read_https_once(url, limit, progress)
+    except (EnvironmentError, HTTPException, PackageDownloadTimeout) as error:
+        if progress is None or not _retryable_download_error(error):
+            raise
+        if isinstance(error, HTTPError):
+            error.close()
+        time.sleep(1)
+        progress(0)
+        return _read_https_once(url, limit, progress)
+
+
+def _download_package(url, progress, purpose):
+    try:
+        return _read_https(url, _MAX_PACKAGE, progress)
+    except (EnvironmentError, HTTPException, PackageDownloadTimeout) as error:
+        raise RuntimeError('Could not download %s: %s' % (purpose, error))
+
+
+def _read_https_once(url, limit, progress):
     _github_https(url)
     request = Request(url, headers={'User-Agent': 'UltraAudio-Updater', 'Cache-Control': 'no-cache'})
     response = _open_verified(request)
@@ -283,12 +322,16 @@ def _read_https(url, limit, progress=None):
         if progress is None:
             data = response.read(limit + 1)
         else:
+            length = getattr(response, 'headers', {}).get('Content-Length', '')
+            expected = int(length) if length and length.isdigit() else None
+            if expected is not None and expected > limit:
+                raise ValueError('Download exceeds size limit')
             data = bytearray()
             reader = getattr(response, 'read1', response.read)
             started, reported = _monotonic(), 0.0
             while True:
-                if _monotonic() - started > 300:
-                    raise RuntimeError('Package download exceeded five minutes')
+                if _monotonic() - started > _PACKAGE_DOWNLOAD_TIMEOUT:
+                    raise PackageDownloadTimeout('Package download exceeded ten minutes')
                 chunk = reader(min(16384, limit + 1 - len(data)))
                 if not chunk:
                     break
@@ -299,6 +342,8 @@ def _read_https(url, limit, progress=None):
                 if now - reported >= 0.5:
                     progress(len(data))
                     reported = now
+            if expected is not None and len(data) < expected:
+                raise IncompleteRead(bytes(data), expected - len(data))
             progress(len(data))
             data = bytes(data)
     finally:
@@ -558,7 +603,7 @@ def _save_previous(recovery, root, repo, installed, progress):
     from . import diskbackup, store
     _emit(progress, 76, 'Saving a recovery point...')
     previous = _previous_metadata(repo, installed)
-    payload = _read_https(previous['url'], _MAX_PACKAGE, lambda size: None)
+    payload = _download_package(previous['url'], lambda size: None, 'the recovery package')
     _verify_payload(previous, payload)
     recovery.save(root, store.DATA_DIR, previous, payload, diskbackup.volumes(), store._lock)
 
@@ -590,7 +635,7 @@ def _install_with_recovery(meta, progress, recovery, root):
     def downloaded(size):
         percent = max(1, min(70, int(70 * size / meta['size']))) if meta.get('size') else 1
         _emit(progress, percent, 'Downloading update...')
-    payload = _read_https(meta['url'], _MAX_PACKAGE, downloaded)
+    payload = _download_package(meta['url'], downloaded, 'the update package')
     _emit(progress, 70, 'Download complete.')
     _emit(progress, 75, 'Verifying package...')
     _verify_payload(meta, payload)

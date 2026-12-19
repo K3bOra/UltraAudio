@@ -82,7 +82,7 @@ def installer_main(argv):
             print('[DOWNLOAD] %d%%' % min(100, 100 * size // meta['size']))
             sys.stdout.flush()
             reported[0] = now
-    payload = _read_https(meta['url'], _MAX_PACKAGE, progress)
+    payload = _download_package(meta['url'], progress, 'the update package')
     if len(payload) != meta['size'] or hashlib.sha256(payload).hexdigest() != meta['sha256']:
         raise ValueError('Package size or SHA256 verification failed')
     control = _ipk_control(payload)
