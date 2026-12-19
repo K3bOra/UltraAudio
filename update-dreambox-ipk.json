@@ -1,11 +1,11 @@
 {
   "family": "dreambox-one-two",
-  "version": "1.0.34",
+  "version": "1.0.35",
   "channel": "ipk",
   "format": "ipk",
-  "sha256": "ddcf389e7681028ac33d8fe8876cb7b0030ff461d17710273518018dd0c86b87",
-  "size": 12484096,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.34/Ultra_Audio_Dreambox_One_Two.ipk",
+  "sha256": "053512390fa9dad410917725583117728a401d6e2904405f4d07a0c3f011c782",
+  "size": 12452518,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.35/Ultra_Audio_Dreambox_One_Two.ipk",
   "notes": [
     "Major improvements to the Ultra Audio interface design.",
     "Restructured the plugin’s web interface.",
