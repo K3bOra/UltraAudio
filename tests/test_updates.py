@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import socket
 import ssl
 import subprocess
 import sys
@@ -13,6 +14,7 @@ from threading import RLock
 from types import ModuleType
 import unittest
 from unittest.mock import patch, Mock, mock_open
+from urllib.error import HTTPError
 
 sys.dont_write_bytecode = True
 BASE = Path(__file__).resolve().parents[1]
@@ -109,6 +111,53 @@ class PlatformTests(unittest.TestCase):
             with self.assertRaises(ValueError): m._github_https(url)
         for url in ['https://github.com/a', 'https://release-assets.githubusercontent.com/a']:
             m._github_https(url)
+
+
+class DownloadTests(unittest.TestCase):
+    def test_package_transfer_restarts_once_after_a_timeout(self):
+        module = load('ipk')
+        url = metadata('ipk')['url']
+        progress = Mock()
+        for error in (socket.timeout('timed out'), module.PackageDownloadTimeout('deadline')):
+            with self.subTest(error=error), patch.object(module, '_read_https_once', side_effect=[error, b'complete']) as transfer, \
+                    patch.object(module.time, 'sleep'):
+                self.assertEqual(module._read_https(url, 32, progress), b'complete')
+                self.assertEqual(transfer.call_count, 2)
+                progress.assert_called_with(0)
+
+    def test_short_body_is_retried_from_the_beginning(self):
+        module = load('ipk')
+        url = metadata('ipk')['url']
+        first = Mock(spec=['read', 'geturl', 'close', 'headers'])
+        second = Mock(spec=['read', 'geturl', 'close', 'headers'])
+        for response, chunks in ((first, [b'short', b'']), (second, [b'complete', b''])):
+            response.geturl.return_value = url
+            response.headers = {'Content-Length': '8'}
+            response.read.side_effect = chunks
+        with patch.object(module, '_open_verified', side_effect=[first, second]), patch.object(module.time, 'sleep'):
+            self.assertEqual(module._read_https(url, 32, Mock()), b'complete')
+        first.close.assert_called_once()
+        second.close.assert_called_once()
+
+    def test_no_retries_on_certificate_error_or_missing_file(self):
+        module = load('ipk')
+        url = metadata('ipk')['url']
+        for error in (ssl.SSLError('CERTIFICATE_VERIFY_FAILED'), HTTPError(url, 404, 'missing', None, None)):
+            with self.subTest(error=error), patch.object(module, '_read_https_once', side_effect=error) as transfer:
+                with self.assertRaises(type(error)):
+                    module._read_https(url, 32, Mock())
+                transfer.assert_called_once()
+
+    def test_download_errors_identify_the_package(self):
+        module = load('dreamos')
+        url = metadata('dreamos')['url']
+        for purpose in ('the update package', 'the recovery package'):
+            with self.subTest(purpose=purpose), patch.object(module, '_read_https_once', side_effect=socket.timeout('timed out')) as transfer, \
+                    patch.object(module.time, 'sleep'), self.assertRaisesRegex(RuntimeError, purpose):
+                try:
+                    module._download_package(url, Mock(), purpose)
+                finally:
+                    self.assertEqual(transfer.call_count, 2)
 
 
 class TLSTests(unittest.TestCase):
