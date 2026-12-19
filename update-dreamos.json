@@ -1,11 +1,11 @@
 {
   "family": "standard",
-  "version": "1.0.34-dreamos",
+  "version": "1.0.35-dreamos",
   "channel": "dreamos",
   "format": "deb",
-  "sha256": "7b6e0bd4cfb9e1d294f935a2fdf7a827dd97038ed13a048e2037080c9d82cb3f",
-  "size": 12464690,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.34/Ultra_Audio_Final_DreamOS.deb",
+  "sha256": "f551f87f4da1e1dada736e03b3165de7960733f26a520ffc5b7b2f5e7b8e56e9",
+  "size": 12463756,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.35/Ultra_Audio_Final_DreamOS.deb",
   "notes": [
     "Major improvements to the Ultra Audio interface design.",
     "Restructured the plugin’s web interface.",
