@@ -1,11 +1,11 @@
 {
   "family": "standard",
-  "version": "1.0.34",
+  "version": "1.0.35",
   "channel": "ipk",
   "format": "ipk",
-  "sha256": "1c9c8b73d64e04ee3a47b6f2209739cfc19f43eb9c5cd071e5ab034c47b7b78d",
-  "size": 12502886,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.34/Ultra_Audio_Final_V1.ipk",
+  "sha256": "b9d57b7d2a94164e2d6a59e83eb93776911891a5e936bd8e515c33efb579b1b6",
+  "size": 12469546,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.35/Ultra_Audio_Final_V1.ipk",
   "notes": [
     "Major improvements to the Ultra Audio interface design.",
     "Restructured the plugin’s web interface.",
