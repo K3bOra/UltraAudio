@@ -1,15 +1,21 @@
 {
   "family": "standard",
-  "version": "1.0.32",
+  "version": "1.0.34",
   "channel": "ipk",
   "format": "ipk",
-  "sha256": "0079785ea22408329c5e45d201d5724a859da066b13b352fe220882cc8f6475a",
-  "size": 12627808,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.32/Ultra_Audio_Final_V1.ipk",
+  "sha256": "1c9c8b73d64e04ee3a47b6f2209739cfc19f43eb9c5cd071e5ab034c47b7b78d",
+  "size": 12502886,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.34/Ultra_Audio_Final_V1.ipk",
   "notes": [
-    "Updated FoX FM links"
+    "Major improvements to the Ultra Audio interface design.",
+    "Restructured the plugin’s web interface.",
+    "Improvements to Timeshift.",
+    "Improvements to Audio Delay."
   ],
   "notes_ar": [
-    "تجديد روابط فوكس اف ام"
+    "تحسينات كبيرة في تصميم واجهة Ultra Audio.",
+    "إعادة هيكلة صفحة الويب الخاصة بالبلجن.",
+    "تحسينات في التايم شيفت (Timeshift).",
+    "تحسينات في تأخير الصوت (Audio Delay)."
   ]
 }
