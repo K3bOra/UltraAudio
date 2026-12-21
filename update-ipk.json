@@ -1,19 +1,15 @@
 {
   "family": "standard",
-  "version": "1.0.36",
+  "version": "1.0.37",
   "channel": "ipk",
   "format": "ipk",
-  "sha256": "27b2829523cbb8e02f0e2c9f56961cbe481b7928e011d3cd9b6cf230a3b2b2b3",
-  "size": 18274972,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.36/Ultra_Audio_Final_V1.ipk",
+  "sha256": "1b8bfa71e8020e34de2f61b14a0f5d1c17550f2dd3d0647df64e0d5e787327c6",
+  "size": 18756718,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.37/Ultra_Audio_Final_V1.ipk",
   "notes": [
-    "Automatically mute IPTV channels",
-    "Live match cards (Matchday) with a customizable shortcut",
-    "Updated web interface with match listings"
+    "Fixed the Play Card"
   ],
   "notes_ar": [
-    "كتم صوت قنوات الـ IPTV تلقائياً",
-    "كروت المباريات المباشرة (Matchday) وتخصيص زر فتحها",
-    "تحديث واجهة الويب وعرض المباريات عليها"
+    "إصلاح البلاي كارد"
   ]
 }
