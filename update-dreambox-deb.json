@@ -1,15 +1,15 @@
 {
   "family": "dreambox-one-two",
-  "version": "1.0.38-dreamos",
+  "version": "1.0.39-dreamos",
   "channel": "dreamos",
   "format": "deb",
-  "sha256": "47507434d003f3fbfa7374693df093e8b8c949cdaebeb57a621a11018f1bdc79",
-  "size": 19583876,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.38/Ultra_Audio_Dreambox_One_Two.deb",
+  "sha256": "cd27d5424acf15c7e8fb7b7cfe457d759e74ba696724de9dc25c990c23e81dfc",
+  "size": 19623330,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.39/Ultra_Audio_Dreambox_One_Two.deb",
   "notes": [
-    "Updated the release version to 1.0.38"
+    "Bug fixes"
   ],
   "notes_ar": [
-    "تحديث رقم الإصدار إلى 1.0.38"
+    "إصلاح أخطاء"
   ]
 }
