@@ -1,15 +1,15 @@
 {
   "family": "standard",
-  "version": "1.0.38-dreamos",
+  "version": "1.0.39-dreamos",
   "channel": "dreamos",
   "format": "deb",
-  "sha256": "155798ff4c204a4870fcd2b465e061e2e4730b013f34b043b01b6de4fe2c9fe3",
-  "size": 19577510,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.38/Ultra_Audio_Final_DreamOS.deb",
+  "sha256": "d67643b05760371e96211592fb6734d949dab8c962e0efb287f2b81ffaf8bdcd",
+  "size": 19619936,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.39/Ultra_Audio_Final_DreamOS.deb",
   "notes": [
-    "Updated the release version to 1.0.38"
+    "Bug fixes"
   ],
   "notes_ar": [
-    "تحديث رقم الإصدار إلى 1.0.38"
+    "إصلاح أخطاء"
   ]
 }
