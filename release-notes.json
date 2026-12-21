@@ -1,26 +1,18 @@
 {
   "ipk": {
     "notes_ar": [
-      "كتم صوت قنوات الـ IPTV تلقائياً",
-      "كروت المباريات المباشرة (Matchday) وتخصيص زر فتحها",
-      "تحديث واجهة الويب وعرض المباريات عليها"
+      "إصلاح البلاي كارد"
     ],
     "notes": [
-      "Automatically mute IPTV channels",
-      "Live match cards (Matchday) with a customizable shortcut",
-      "Updated web interface with match listings"
+      "Fixed the Play Card"
     ]
   },
   "dreamos": {
     "notes_ar": [
-      "كتم صوت قنوات الـ IPTV تلقائياً",
-      "كروت المباريات المباشرة (Matchday) وتخصيص زر فتحها",
-      "تحديث واجهة الويب وعرض المباريات عليها"
+      "إصلاح البلاي كارد"
     ],
     "notes": [
-      "Automatically mute IPTV channels",
-      "Live match cards (Matchday) with a customizable shortcut",
-      "Updated web interface with match listings"
+      "Fixed the Play Card"
     ]
   }
 }
