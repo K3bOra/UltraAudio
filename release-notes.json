@@ -1,18 +1,18 @@
 {
   "ipk": {
     "notes_ar": [
-      "إصلاح عرض القائمة في نسخة Open العادية"
+      "إصلاح أخطاء"
     ],
     "notes": [
-      "Fixed menu display in the standard Open (IPK) build"
+      "Bug fixes"
     ]
   },
   "dreamos": {
     "notes_ar": [
-      "تحديث رقم الإصدار إلى 1.0.38"
+      "إصلاح أخطاء"
     ],
     "notes": [
-      "Updated the release version to 1.0.38"
+      "Bug fixes"
     ]
   }
 }
