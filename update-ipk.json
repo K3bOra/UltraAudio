@@ -1,15 +1,15 @@
 {
   "family": "standard",
-  "version": "1.0.37",
+  "version": "1.0.38",
   "channel": "ipk",
   "format": "ipk",
-  "sha256": "1b8bfa71e8020e34de2f61b14a0f5d1c17550f2dd3d0647df64e0d5e787327c6",
-  "size": 18756718,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.37/Ultra_Audio_Final_V1.ipk",
+  "sha256": "c3d531b1013be37f513bb871c3941590e881e8b0e1db6ba8c4cf702a664f8a7d",
+  "size": 18888010,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.38/Ultra_Audio_Final_V1.ipk",
   "notes": [
-    "Fixed the Play Card"
+    "Fixed menu display in the standard Open (IPK) build"
   ],
   "notes_ar": [
-    "إصلاح البلاي كارد"
+    "إصلاح عرض القائمة في نسخة Open العادية"
   ]
 }
