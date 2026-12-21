@@ -1,21 +1,19 @@
 {
   "family": "standard",
-  "version": "1.0.35-dreamos",
+  "version": "1.0.36-dreamos",
   "channel": "dreamos",
   "format": "deb",
-  "sha256": "f551f87f4da1e1dada736e03b3165de7960733f26a520ffc5b7b2f5e7b8e56e9",
-  "size": 12463756,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.35/Ultra_Audio_Final_DreamOS.deb",
+  "sha256": "c9b832f83e3b1ea4669e2f545b9290427efaf64cd4bf3aa6847df8cc0ab48aae",
+  "size": 18269088,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.36/Ultra_Audio_Final_DreamOS.deb",
   "notes": [
-    "Major improvements to the Ultra Audio interface design.",
-    "Restructured the plugin’s web interface.",
-    "Improvements to Timeshift.",
-    "Improvements to Audio Delay."
+    "Automatically mute IPTV channels",
+    "Live match cards (Matchday) with a customizable shortcut",
+    "Updated web interface with match listings"
   ],
   "notes_ar": [
-    "تحسينات كبيرة في تصميم واجهة Ultra Audio.",
-    "إعادة هيكلة صفحة الويب الخاصة بالبلجن.",
-    "تحسينات في التايم شيفت (Timeshift).",
-    "تحسينات في تأخير الصوت (Audio Delay)."
+    "كتم صوت قنوات الـ IPTV تلقائياً",
+    "كروت المباريات المباشرة (Matchday) وتخصيص زر فتحها",
+    "تحديث واجهة الويب وعرض المباريات عليها"
   ]
 }
