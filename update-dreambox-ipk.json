@@ -1,21 +1,19 @@
 {
   "family": "dreambox-one-two",
-  "version": "1.0.35",
+  "version": "1.0.36",
   "channel": "ipk",
   "format": "ipk",
-  "sha256": "053512390fa9dad410917725583117728a401d6e2904405f4d07a0c3f011c782",
-  "size": 12452518,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.35/Ultra_Audio_Dreambox_One_Two.ipk",
+  "sha256": "95b563bb25127b4c0534ad3df829ceec560e1469b4642763b77b3c17662ee51d",
+  "size": 18268572,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.36/Ultra_Audio_Dreambox_One_Two.ipk",
   "notes": [
-    "Major improvements to the Ultra Audio interface design.",
-    "Restructured the plugin’s web interface.",
-    "Improvements to Timeshift.",
-    "Improvements to Audio Delay."
+    "Automatically mute IPTV channels",
+    "Live match cards (Matchday) with a customizable shortcut",
+    "Updated web interface with match listings"
   ],
   "notes_ar": [
-    "تحسينات كبيرة في تصميم واجهة Ultra Audio.",
-    "إعادة هيكلة صفحة الويب الخاصة بالبلجن.",
-    "تحسينات في التايم شيفت (Timeshift).",
-    "تحسينات في تأخير الصوت (Audio Delay)."
+    "كتم صوت قنوات الـ IPTV تلقائياً",
+    "كروت المباريات المباشرة (Matchday) وتخصيص زر فتحها",
+    "تحديث واجهة الويب وعرض المباريات عليها"
   ]
 }
