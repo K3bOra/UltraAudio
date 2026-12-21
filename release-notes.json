@@ -1,30 +1,26 @@
 {
   "ipk": {
     "notes_ar": [
-      "تحسينات كبيرة في تصميم واجهة Ultra Audio.",
-      "إعادة هيكلة صفحة الويب الخاصة بالبلجن.",
-      "تحسينات في التايم شيفت (Timeshift).",
-      "تحسينات في تأخير الصوت (Audio Delay)."
+      "كتم صوت قنوات الـ IPTV تلقائياً",
+      "كروت المباريات المباشرة (Matchday) وتخصيص زر فتحها",
+      "تحديث واجهة الويب وعرض المباريات عليها"
     ],
     "notes": [
-      "Major improvements to the Ultra Audio interface design.",
-      "Restructured the plugin’s web interface.",
-      "Improvements to Timeshift.",
-      "Improvements to Audio Delay."
+      "Automatically mute IPTV channels",
+      "Live match cards (Matchday) with a customizable shortcut",
+      "Updated web interface with match listings"
     ]
   },
   "dreamos": {
     "notes_ar": [
-      "تحسينات كبيرة في تصميم واجهة Ultra Audio.",
-      "إعادة هيكلة صفحة الويب الخاصة بالبلجن.",
-      "تحسينات في التايم شيفت (Timeshift).",
-      "تحسينات في تأخير الصوت (Audio Delay)."
+      "كتم صوت قنوات الـ IPTV تلقائياً",
+      "كروت المباريات المباشرة (Matchday) وتخصيص زر فتحها",
+      "تحديث واجهة الويب وعرض المباريات عليها"
     ],
     "notes": [
-      "Major improvements to the Ultra Audio interface design.",
-      "Restructured the plugin’s web interface.",
-      "Improvements to Timeshift.",
-      "Improvements to Audio Delay."
+      "Automatically mute IPTV channels",
+      "Live match cards (Matchday) with a customizable shortcut",
+      "Updated web interface with match listings"
     ]
   }
 }
