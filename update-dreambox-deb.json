@@ -1,19 +1,15 @@
 {
   "family": "dreambox-one-two",
-  "version": "1.0.36-dreamos",
+  "version": "1.0.37-dreamos",
   "channel": "dreamos",
   "format": "deb",
-  "sha256": "78129c24589c6fdbe5da394c24f71e2b3bb672b3536bcbadc7d06299f7b21fd3",
-  "size": 18270468,
-  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.36/Ultra_Audio_Dreambox_One_Two.deb",
+  "sha256": "25f64e685a595670fdb2752852992ada71a02eb6b67f7665fffb7b7e6e92a031",
+  "size": 19607484,
+  "url": "https://github.com/K3bOra/UltraAudio/releases/download/v1.0.37/Ultra_Audio_Dreambox_One_Two.deb",
   "notes": [
-    "Automatically mute IPTV channels",
-    "Live match cards (Matchday) with a customizable shortcut",
-    "Updated web interface with match listings"
+    "Fixed the Play Card"
   ],
   "notes_ar": [
-    "كتم صوت قنوات الـ IPTV تلقائياً",
-    "كروت المباريات المباشرة (Matchday) وتخصيص زر فتحها",
-    "تحديث واجهة الويب وعرض المباريات عليها"
+    "إصلاح البلاي كارد"
   ]
 }
