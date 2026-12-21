@@ -1,18 +1,18 @@
 {
   "ipk": {
     "notes_ar": [
-      "إصلاح البلاي كارد"
+      "إصلاح عرض القائمة في نسخة Open العادية"
     ],
     "notes": [
-      "Fixed the Play Card"
+      "Fixed menu display in the standard Open (IPK) build"
     ]
   },
   "dreamos": {
     "notes_ar": [
-      "إصلاح البلاي كارد"
+      "تحديث رقم الإصدار إلى 1.0.38"
     ],
     "notes": [
-      "Fixed the Play Card"
+      "Updated the release version to 1.0.38"
     ]
   }
 }
